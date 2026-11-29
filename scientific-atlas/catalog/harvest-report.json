@@ -1,5 +1,5 @@
 {
-  "harvested_at": "2026-11-28T15:41:04Z",
+  "harvested_at": "2026-11-29T15:43:06Z",
   "records_seen": 6100,
   "records_written": 6100,
   "duplicates_removed": 0,
@@ -7,7 +7,7 @@
     {
       "source": "usgs-sciencebase-data-releases",
       "error": "<HTTPError 403: 'Forbidden'>",
-      "time": "2026-11-28T15:41:02Z"
+      "time": "2026-11-29T15:43:04Z"
     }
   ],
   "sources": [
