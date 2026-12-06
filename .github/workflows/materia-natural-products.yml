@@ -12,9 +12,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: npatlas-sync
+  cancel-in-progress: false
+
+# The NP Atlas export is about 345 MB, over GitHub's 100 MB file limit, so it
+# can't be committed. It is published as a gzipped asset on the
+# "npatlas-corpus" release instead, replaced each run. Only the small
+# provenance README is committed.
 jobs:
   npatlas:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: npatlas-corpus
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,36 +33,60 @@ jobs:
       - name: Download NP Atlas JSON
         run: |
           set -euo pipefail
-          mkdir -p materia/chemistry
-          curl -L --fail --retry 4 --retry-delay 5 "https://www.npatlas.org/static/downloads/NPAtlas_download.json" -o /tmp/npatlas.json
+          curl -L --fail --retry 4 --retry-delay 5 "https://www.npatlas.org/static/downloads/NPAtlas_download.json" -o /tmp/npatlas-raw.json
           python - <<'PY'
-          import json, pathlib
-          p=pathlib.Path("/tmp/npatlas.json")
-          data=json.loads(p.read_text())
-          print("NP Atlas top-level:", type(data).__name__, "items:", len(data) if hasattr(data,"__len__") else "n/a")
-          pathlib.Path("materia/chemistry/npatlas.json").write_text(json.dumps(data, separators=(",",":")))
+          import json, pathlib, hashlib
+          data = json.loads(pathlib.Path("/tmp/npatlas-raw.json").read_text())
+          out = json.dumps(data, separators=(",", ":"))
+          pathlib.Path("/tmp/npatlas.json").write_text(out)
+          n = len(data) if hasattr(data, "__len__") else 0
+          pathlib.Path("/tmp/npatlas.meta").write_text(f"{n}\n{hashlib.sha256(out.encode()).hexdigest()}\n")
+          print("NP Atlas top-level:", type(data).__name__, "items:", n)
           PY
+          gzip -9 -n -c /tmp/npatlas.json > /tmp/npatlas.json.gz
+          ls -l /tmp/npatlas.json /tmp/npatlas.json.gz
+
+      - name: Publish as a release asset
+        run: |
+          set -euo pipefail
+          SHA=$(sed -n 2p /tmp/npatlas.meta)
+          OLD=$(gh release view "$TAG" --json body --jq .body 2>/dev/null | grep -o 'sha256: [0-9a-f]*' | cut -d' ' -f2 || true)
+          if [ "$OLD" = "$SHA" ]; then
+            echo "No NP Atlas changes."
+            exit 0
+          fi
+          NOTES="Natural Products Atlas mirror (CC BY-NC 4.0), synced $(date -u +%Y-%m-%d). Items: $(sed -n 1p /tmp/npatlas.meta). sha256: $SHA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "Natural Products Atlas corpus" --notes "$NOTES" --latest=false
+          fi
+          gh release upload "$TAG" /tmp/npatlas.json.gz --clobber
 
       - name: Write provenance
         run: |
-          cat > materia/chemistry/README.md <<'EOF'
+          mkdir -p materia/chemistry
+          cat > materia/chemistry/README.md <<EOF
           # Natural Products Atlas mirror
 
           Source: Natural Products Atlas v2024_09.
           Download: https://www.npatlas.org/download
           License: CC BY-NC 4.0.
 
-          This file is synchronized by GitHub Actions. The upstream Atlas contains compound names, structures, origins and associated metadata, including ClassyFire and NP Classifier annotations.
+          The full corpus (about 345 MB of JSON) is too large to commit, so it is published as
+          \`npatlas.json.gz\` on the [npatlas-corpus release](https://github.com/${GITHUB_REPOSITORY}/releases/tag/npatlas-corpus),
+          refreshed weekly by GitHub Actions. The upstream Atlas contains compound names, structures, origins and associated metadata, including ClassyFire and NP Classifier annotations.
           EOF
 
-      - name: Commit if changed
+      - name: Commit provenance if changed
         run: |
           git config user.name "MATERIA Sync"
           git config user.email "actions@users.noreply.github.com"
-          git add materia/chemistry/npatlas.json materia/chemistry/README.md
+          git add materia/chemistry/README.md
           if git diff --cached --quiet; then
-            echo "No NP Atlas changes."
+            echo "README unchanged."
             exit 0
           fi
-          git commit -m "Sync Natural Products Atlas corpus"
+          git commit -m "Sync Natural Products Atlas provenance"
+          git pull --rebase --autostash
           git push
