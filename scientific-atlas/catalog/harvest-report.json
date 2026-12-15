@@ -1,15 +1,9 @@
 {
-  "harvested_at": "2026-12-13T21:57:58Z",
-  "records_seen": 8100,
-  "records_written": 8100,
+  "harvested_at": "2026-12-15T02:11:15Z",
+  "records_seen": 9100,
+  "records_written": 9100,
   "duplicates_removed": 0,
-  "errors": [
-    {
-      "source": "usgs-sciencebase-data-releases",
-      "error": "<HTTPError 502: 'Bad Gateway'>",
-      "time": "2026-12-13T21:57:57Z"
-    }
-  ],
+  "errors": [],
   "sources": [
     "datacite-datasets",
     "nasa-cmr-collections",
