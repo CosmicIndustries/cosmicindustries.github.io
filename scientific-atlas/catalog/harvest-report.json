@@ -1,18 +1,18 @@
 {
-  "harvested_at": "2026-12-20T12:38:29Z",
-  "records_seen": 6097,
-  "records_written": 6097,
+  "harvested_at": "2026-12-21T15:47:56Z",
+  "records_seen": 6100,
+  "records_written": 6100,
   "duplicates_removed": 0,
   "errors": [
     {
-      "source": "usgs-sciencebase-data-releases",
+      "source": "datacite-datasets",
       "error": "TimeoutError('The read operation timed out')",
-      "time": "2026-12-20T12:38:28Z"
+      "time": "2026-12-21T15:47:41Z"
     }
   ],
   "sources": [
-    "datacite-datasets",
     "nasa-cmr-collections",
-    "noaa-ncei-search"
+    "noaa-ncei-search",
+    "usgs-sciencebase-data-releases"
   ]
 }
