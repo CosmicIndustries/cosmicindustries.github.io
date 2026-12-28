@@ -1,27 +1,39 @@
 {
   "schema_version": 1,
   "station": "KEZM",
-  "provider": "NOAA National Weather Service initial public snapshot",
+  "provider": "Aviation Weather Center Data API",
   "poll_provider": "Aviation Weather Center Data API",
-  "poll_status": "AWAITING_FIRST_POLL",
-  "updated_at": "2026-12-28T10:35:00Z",
+  "poll_status": "OK",
+  "updated_at": "2026-12-28T14:16:46+00:00",
   "metar": [
     {
       "icaoId": "KEZM",
-      "obsTime": "2026-12-28T10:35:00Z",
-      "rawOb": "KEZM 281035Z AUTO 30004KT 10SM CLR 04/02 A3007 RMK AO2",
-      "wdir": 300,
-      "wspd": 4,
-      "visib": 10,
-      "temp": 4,
-      "dewp": 2,
-      "altim": 30.07
+      "receiptTime": "2026-12-28T14:10:08.527Z",
+      "obsTime": 1798467300,
+      "reportTime": "2026-12-28T14:15:00.000Z",
+      "temp": 5,
+      "dewp": 1,
+      "wdir": 310,
+      "wspd": 5,
+      "visib": "10+",
+      "altim": 1019.4,
+      "qcField": 6,
+      "metarType": "METAR",
+      "rawOb": "METAR KEZM 281415Z AUTO 31005KT 10SM CLR 05/01 A3010 RMK AO2",
+      "lat": 32.2136,
+      "lon": -83.1321,
+      "elev": 86,
+      "name": "Eastman/Heart Of Georgia Arpt, GA, US",
+      "cover": "CLR",
+      "clouds": [],
+      "fltCat": "VFR"
     }
   ],
   "taf": [],
   "sources": {
-    "initial_metar": "https://tgftp.nws.noaa.gov/weather/current/KEZM.html",
-    "automated_api_docs": "https://aviationweather.gov/data/api/"
+    "automated_api_docs": "https://aviationweather.gov/data/api/",
+    "metar_endpoint": "https://aviationweather.gov/api/site/metar?ids=KEZM&format=json",
+    "taf_endpoint": "https://aviationweather.gov/api/site/taf?ids=KEZM&format=json"
   },
   "limitations": "Initial NOAA public observation seed. Automated AWC polling replaces this snapshot when newer source products are received."
 }
