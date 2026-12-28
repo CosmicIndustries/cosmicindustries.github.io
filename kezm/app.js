@@ -9,7 +9,13 @@
     const d = new Date(toDateValue(value));
     if (Number.isNaN(d.getTime())) return String(value);
     return new Intl.DateTimeFormat("en-US", {
-      dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York", timeZoneName: "short"
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: "America/New_York",
+      timeZoneName: "short"
     }).format(d);
   };
   const updateClock = () => {
