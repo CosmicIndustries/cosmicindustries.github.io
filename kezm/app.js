@@ -1,10 +1,16 @@
 (() => {
   const $ = (id) => document.getElementById(id);
+  const toDateValue = (value) => {
+    if (typeof value === "number") return value > 1e12 ? value : value * 1000;
+    return value;
+  };
   const fmtTime = (value) => {
     if (!value) return "Time unavailable";
-    const d = new Date(value);
+    const d = new Date(toDateValue(value));
     if (Number.isNaN(d.getTime())) return String(value);
-    return new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" }).format(d) + " EST";
+    return new Intl.DateTimeFormat("en-US", {
+      dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York", timeZoneName: "short"
+    }).format(d);
   };
   const updateClock = () => {
     $("page-clock").textContent = new Intl.DateTimeFormat("en-US", {
@@ -40,12 +46,15 @@
     if (vis !== null) parts.push("Visibility " + vis + " SM");
     if (temp !== null) parts.push("Temperature " + temp + "°C");
     if (dew !== null) parts.push("Dew point " + dew + "°C");
-    if (alt !== null) parts.push("Altimeter " + alt + " inHg");
+    if (alt !== null) {
+      const pressureInHg = Number(alt) > 50 ? Number(alt) / 33.8638866667 : Number(alt);
+      parts.push("Altimeter " + pressureInHg.toFixed(2) + " inHg");
+    }
     $("metar-summary").innerHTML = (parts.length ? parts.join(" · ") : "Observation received") + '<span class="sub">KEZM · Eastman, Georgia</span>';
     $("metar-raw").textContent = raw;
     const obsTime = first(record, ["obsTime", "reportTime", "observationTime", "issueTime"]);
-    const timeValue = typeof obsTime === "number" ? new Date(obsTime * 1000).toISOString() : obsTime;
-    $("metar-time").textContent = "Observed " + fmtTime(timeValue);
+    const timeValue = toDateValue(obsTime);
+    $("metar-time").textContent = "Observed " + fmtTime(obsTime);
     const ageHours = timeValue ? (Date.now() - new Date(timeValue).getTime()) / 3600000 : Infinity;
     if (ageHours <= 1.5) setState($("metar-state"), "Current report", "good");
     else if (ageHours <= 2.5) setState($("metar-state"), "Aging report", "warn");
