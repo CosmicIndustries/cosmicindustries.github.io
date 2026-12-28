@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25214b">
+  <meta name="description" content="Public-source operational information and facilities-safety follow-up dashboard for Heart of Georgia Regional Airport (KEZM).">
+  <title>KEZM Airport Operations & Safety</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./" aria-label="KEZM dashboard home">
+        <span class="wordmark-mark">K</span>
+        <span><strong>KEZM</strong><small>Airport Operations & Safety</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#live">Live conditions</a>
+        <a href="#operations">Operations</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#coordination">Coordination</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">HEART OF GEORGIA REGIONAL AIRPORT · EASTMAN, GEORGIA</p>
+        <h1>Airport information, organized.</h1>
+        <p class="intro-copy">A SWORDS-inspired, role-oriented dashboard for public aviation sources and constructive facilities follow-up. Select a card to open the underlying source or work area.</p>
+      </div>
+      <div class="intro-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Public information dashboard</span>
+        <small id="page-clock">Local time loading…</small>
+      </div>
+    </section>
+
+    <section class="summary-strip" aria-label="Dashboard scope">
+      <div><span class="summary-label">Airport identifier</span><strong>KEZM / EZM</strong></div>
+      <div><span class="summary-label">Reporting baseline</span><strong>28 December 2026</strong></div>
+      <div><span class="summary-label">Weather feed</span><strong id="feed-health">Connecting…</strong></div>
+      <div><span class="summary-label">Operational authority</span><strong>FAA / Airport sources</strong></div>
+    </section>
+
+    <section id="live" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 · FLIGHT OPERATIONS</p><h2>Live conditions</h2></div>
+        <p>Weather observations are synchronized server-side from the Aviation Weather Center. Product issue times are shown separately from page refresh time.</p>
+      </div>
+      <div class="weather-grid">
+        <article class="weather-card primary-weather">
+          <div class="card-topline">
+            <div><span class="card-kicker">CURRENT OBSERVATION</span><h3>KEZM METAR</h3></div>
+            <span id="metar-state" class="status-pill neutral">Awaiting feed</span>
+          </div>
+          <div id="metar-summary" class="weather-summary">No observation loaded yet.</div>
+          <pre id="metar-raw" class="raw-report">The automated feed will populate this panel when the first scheduled refresh completes.</pre>
+          <div class="weather-foot">
+            <span id="metar-time">Observation time unavailable</span>
+            <a href="https://tgftp.nws.noaa.gov/weather/current/KEZM.html" target="_blank" rel="noopener noreferrer">NOAA observation ↗</a>
+          </div>
+        </article>
+        <article class="weather-card">
+          <div class="card-topline">
+            <div><span class="card-kicker">TERMINAL FORECAST</span><h3>KEZM TAF</h3></div>
+            <span id="taf-state" class="status-pill neutral">Checking</span>
+          </div>
+          <pre id="taf-raw" class="raw-report forecast-report">Forecast availability is checked automatically. A missing TAF is not a forecast of benign conditions.</pre>
+          <div class="weather-foot">
+            <span id="taf-time">TAF issue time unavailable</span>
+            <a href="https://aviationweather.gov/data/metar/" target="_blank" rel="noopener noreferrer">AWC METAR / TAF ↗</a>
+          </div>
+        </article>
+      </div>
+      <p id="feed-note" class="data-note">Automated weather refresh is scheduled every 15 minutes. Always check the authoritative product and current preflight sources before flight.</p>
+    </section>
+
+    <section id="operations" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 · FLIGHT & AIRFIELD REFERENCES</p><h2>Operations desk</h2></div>
+        <p>Primary aeronautical references. This dashboard does not issue clearances or declare runway, taxiway, or service availability.</p>
+      </div>
+      <div class="app-grid">
+        <a class="app-card" href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon violet">N</span><span class="app-copy"><strong>FAA NOTAM Search</strong><small>Check current aerodrome, obstruction, service, and airspace notices directly with FAA.</small><em>Authoritative operational check ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+        <a class="app-card" href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon blue">A</span><span class="app-copy"><strong>FAA Chart Supplement</strong><small>Airport remarks, communications, lighting and published facility information.</small><em>FAA aeronautical publications ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+        <a class="app-card" href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon blue">P</span><span class="app-copy"><strong>Terminal Procedures</strong><small>Current instrument procedures and associated chart products.</small><em>FAA procedure publications ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+        <a class="app-card" href="https://aviationweather.gov/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon teal">W</span><span class="app-copy"><strong>Aviation Weather Center</strong><small>METAR, TAF, PIREP, SIGMET and graphical weather products.</small><em>Official aviation weather source ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="facilities" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 · FACILITIES & MAINTENANCE</p><h2>Facilities follow-up</h2></div>
+        <p>Work areas are grouped by maintenance function. The labels below describe follow-up scope, not an independent inspection finding.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card informational">
+          <span class="app-icon amber">L</span><span class="app-copy"><strong>Airfield lighting</strong><small>Runway/taxiway edge lighting, approach-lighting systems, RAI/MALSR component verification and maintenance records.</small><em>Component-level confirmation required</em></span>
+        </article>
+        <article class="app-card informational">
+          <span class="app-icon amber">P</span><span class="app-copy"><strong>Pavement, markings & signs</strong><small>Runway/taxiway pavement inspections, hold-short markings, signage, and documented surface-condition checks.</small><em>Latest inspection record requested</em></span>
+        </article>
+        <article class="app-card informational">
+          <span class="app-icon teal">O</span><span class="app-copy"><strong>Obstruction coordination</strong><small>Route published obstruction-lighting notices to the applicable registered owners/operators and track objective restoration evidence.</small><em>Third-party ownership applies</em></span>
+        </article>
+        <article class="app-card informational">
+          <span class="app-icon teal">C</span><span class="app-copy"><strong>Construction & wildlife</strong><small>Coordinate active work areas, contractor access, wildlife observations, and airport inspection records.</small><em>Current work / patrol records requested</em></span>
+        </article>
+      </div>
+    </section>
+
+    <section id="coordination" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · CAMPUS & RESPONSE COORDINATION</p><h2>Stakeholder coordination</h2></div>
+        <p>Constructive coordination between airport, university, contractors, and public responders. Detailed internal facility assessments are not published on this public page.</p>
+      </div>
+      <div class="app-grid">
+        <a class="app-card" href="https://www.mga.edu/aviation/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon violet">M</span><span class="app-copy"><strong>MGA School of Aviation</strong><small>Flight training, maintenance, campus safety and relevant university stakeholder channels.</small><em>University aviation information ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+        <a class="app-card" href="https://www.mga.edu/police/" target="_blank" rel="noopener noreferrer">
+          <span class="app-icon blue">E</span><span class="app-copy"><strong>Campus safety & emergency coordination</strong><small>Reference point for university safety and emergency-planning coordination.</small><em>MGA Public Safety ↗</em></span><span class="app-arrow">↗</span>
+        </a>
+        <article class="app-card informational">
+          <span class="app-icon teal">R</span><span class="app-copy"><strong>Airport emergency interface</strong><small>Review notification pathways, responder access coordination, mutual-aid interfaces, and joint exercise documentation.</small><em>Joint coordination record requested</em></span>
+        </article>
+        <article class="app-card informational">
+          <span class="app-icon teal">G</span><span class="app-copy"><strong>Ground movement & occupancy interface</strong><small>Review pedestrian/ramp separation and aircraft movement interfaces through the appropriate airport and MGA processes.</small><em>Assessment required — no unsafe-building finding</em></span>
+        </article>
+      </div>
+    </section>
+
+    <section id="sources" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">05 · DATA & GOVERNANCE</p><h2>Sources and limitations</h2></div>
+        <p>Source provenance and refresh behavior are explicit. Secondary airport directories are not treated as substitutes for FAA operational information.</p>
+      </div>
+      <div class="source-panel">
+        <div class="source-row"><span class="source-mark">FAA</span><div><strong>FAA NOTAM Search</strong><small>Controlling source for current NOTAM checks. This page links to the live FAA search service; NOTAM details are not independently mirrored here.</small></div><a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">Open ↗</a></div>
+        <div class="source-row"><span class="source-mark">AWC</span><div><strong>Aviation Weather Center Data API</strong><small>KEZM METAR/TAF records are retrieved server-side every 15 minutes; product issue/observation time remains the authoritative timestamp.</small></div><a href="https://aviationweather.gov/data/api/" target="_blank" rel="noopener noreferrer">API docs ↗</a></div>
+        <div class="source-row"><span class="source-mark">NWS</span><div><strong>NOAA / National Weather Service</strong><small>Observation reference used for the initial public snapshot; the automated feed replaces the snapshot as new AWC products are received.</small></div><a href="https://tgftp.nws.noaa.gov/weather/current/KEZM.html" target="_blank" rel="noopener noreferrer">Open ↗</a></div>
+        <div class="source-row"><span class="source-mark">MGA</span><div><strong>Middle Georgia State University</strong><small>Public campus and aviation references for stakeholder coordination.</small></div><a href="https://www.mga.edu/" target="_blank" rel="noopener noreferrer">Open ↗</a></div>
+      </div>
+      <div class="disclaimer">
+        <strong>Operational disclaimer</strong>
+        <p>This is a public-source coordination dashboard, not an official airport status page, NOTAM briefing, flight-service briefing, maintenance log, safety-management system, or substitute for ATC, aircraft procedures, instructors, or FAA publications. A missing notice or an expired NOTAM does not prove that a physical condition has been corrected. Physical inspections, maintenance work orders, and responsible-owner confirmations are required for closure.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>KEZM Airport Operations & Safety</span>
+    <span>Public-source companion · informational use only</span>
+    <span>Built with a SWORDS-inspired grouped-card workflow</span>
+  </footer>
+</body>
+</html>
