@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "station": "KEZM",
+  "provider": "NOAA National Weather Service initial public snapshot",
+  "poll_provider": "Aviation Weather Center Data API",
+  "poll_status": "AWAITING_FIRST_POLL",
+  "updated_at": "2026-12-28T10:35:00Z",
+  "metar": [
+    {
+      "icaoId": "KEZM",
+      "obsTime": "2026-12-28T10:35:00Z",
+      "rawOb": "KEZM 281035Z AUTO 30004KT 10SM CLR 04/02 A3007 RMK AO2",
+      "wdir": 300,
+      "wspd": 4,
+      "visib": 10,
+      "temp": 4,
+      "dewp": 2,
+      "altim": 30.07
+    }
+  ],
+  "taf": [],
+  "sources": {
+    "initial_metar": "https://tgftp.nws.noaa.gov/weather/current/KEZM.html",
+    "automated_api_docs": "https://aviationweather.gov/data/api/"
+  },
+  "limitations": "Initial NOAA public observation seed. Automated AWC polling replaces this snapshot when newer source products are received."
+}

@@ -1,0 +1,38 @@
+name: Refresh KEZM aviation weather snapshot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kezm-weather-snapshot
+  cancel-in-progress: true
+
+jobs:
+  refresh-weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+
+      - name: Fetch KEZM weather
+        run: python3 scripts/update_kezm_weather.py
+
+      - name: Commit changed source snapshot
+        run: |
+          if ! git diff --quiet -- kezm/data/aviation-weather.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add kezm/data/aviation-weather.json
+            git commit -m "data(kezm): refresh public aviation weather"
+            git push
+          else
+            echo "No changed weather products to commit."
+          fi
