@@ -507,16 +507,16 @@ body.track-mode #map,body.track-mode #map *{cursor:crosshair!important}
         <!-- STORMS & TRACKS -->
         <div class="ps">
           <div class="ps-hd open" data-tgt="ps-storms">
-            <span>🌀 STORMS &amp; TRACKS</span><span class="chev">▶</span>
+            <span>🌀 CYCLONES &amp; WIND DRIFT</span><span class="chev">▶</span>
           </div>
           <div class="ps-bd" id="ps-storms">
-            <div class="st-tip">Active NHC tropical cyclones — click to center map and set track origin.</div>
+            <div class="st-tip">NHC active cyclone positions are shown when their feed is available. Selecting a cyclone only centers the map; it does not create an official cyclone forecast.</div>
             <div id="st-storms" style="margin:4px 0 2px">
               <div style="font-size:11px;color:var(--text3)">Loading storms…</div>
             </div>
             <div class="st-divider"></div>
-            <div class="st-tip">Right-click any map point to place a custom track origin (🎯). Model trajectory spaghetti will radiate forward 72 h.</div>
-            <div class="models-hd" style="margin-top:6px">NWP MODELS</div>
+            <div class="st-tip">Right-click a map point to inspect an illustrative 10 m surface-wind drift path. It samples winds at the origin only; it is not a storm track, steering-level forecast, or navigational prediction.</div>
+            <div class="models-hd" style="margin-top:6px">10 M SURFACE-WIND MODELS</div>
             <div id="st-models">
               <!-- populated by renderStormPanel() -->
             </div>
@@ -765,7 +765,8 @@ let ghostMode  = false;
 let ghostLayer = null;
 const GHOST_BACK = 5;   // show this many frames behind current
 
-// Track / spaghetti state
+// Experimental surface-wind drift visualization state.
+// This is not a cyclone trajectory or an operational forecast.
 let trackLatLon  = null;
 let _trackLayers = [];   // Leaflet polylines+markers on map
 
@@ -1294,8 +1295,12 @@ async function fetchAlerts() {
 
     // Sidebar alert list
     const listEl = document.getElementById('al-list');
+    if (!listEl) return;
     if (!feats.length) {
-      listEl.innerHTML = '<span style="color:var(--ok)">✓ No active alerts</span>';
+      const empty = document.createElement('span');
+      empty.style.color = 'var(--ok)';
+      empty.textContent = '✓ No active alerts';
+      listEl.replaceChildren(empty);
       document.getElementById('alert-ticker').hidden = true;
       return;
     }
@@ -1306,14 +1311,24 @@ async function fetchAlerts() {
     };
     feats.sort((a, b) => rank(a.properties.event) - rank(b.properties.event));
 
-    listEl.innerHTML = feats.slice(0, 18).map(f => {
-      const p   = f.properties;
+    const alertNodes = document.createDocumentFragment();
+    feats.slice(0, 18).forEach(f => {
+      const p = f.properties || {};
+      const item = document.createElement('div');
       const cls = alertClass(p.event);
-      const area = (p.areaDesc || '').split(';').slice(0, 3).join('; ');
-      return `<div class="al-item${cls ? ' ' + cls : ''}">
-        <div><div class="al-ev">${p.event}</div><div class="al-area">${area}</div></div>
-      </div>`;
-    }).join('');
+      item.className = 'al-item' + (cls ? ' ' + cls : '');
+      const content = document.createElement('div');
+      const event = document.createElement('div');
+      event.className = 'al-ev';
+      event.textContent = String(p.event || 'Weather alert');
+      const area = document.createElement('div');
+      area.className = 'al-area';
+      area.textContent = String(p.areaDesc || '').split(';').slice(0, 3).join('; ');
+      content.append(event, area);
+      item.appendChild(content);
+      alertNodes.appendChild(item);
+    });
+    listEl.replaceChildren(alertNodes);
 
     // Alert ticker
     const ticker = document.getElementById('alert-ticker');
@@ -1324,7 +1339,15 @@ async function fetchAlerts() {
     document.getElementById('sat-dot').classList.remove('error');
   } catch (err) {
     console.warn('Alert fetch error:', err);
-    document.getElementById('al-list').innerHTML = '<span style="color:var(--text3)">Alert data unavailable</span>';
+    const listEl = document.getElementById('al-list');
+    if (listEl) {
+      const unavailable = document.createElement('span');
+      unavailable.style.color = 'var(--text3)';
+      unavailable.textContent = 'Alert data unavailable';
+      listEl.replaceChildren(unavailable);
+    }
+    const ticker = document.getElementById('alert-ticker');
+    if (ticker) ticker.hidden = true;
   }
 }
 
@@ -1547,7 +1570,9 @@ function buildGlobalLeafletOverlays() {
   destroyGlobalLeafletOverlays();
   GEO_COMPOSITE.forEach(sat => {
     const url = sat.getUrl();
-    const opts = { opacity: 0.85, crossOrigin: true, className: 'global-sat-overlay' };
+    // Keep satellite images as ordinary image requests. Several public NOAA
+    // image endpoints do not return CORS headers; setting crossOrigin blocks them.
+    const opts = { opacity: 0.85, className: 'global-sat-overlay' };
 
     // Primary bounds
     const ov = L.imageOverlay(url, L.latLngBounds(sat.fdBounds), opts).addTo(map);
@@ -2128,54 +2153,79 @@ async function fetchModelTrack(lat, lon) {
   }
 }
 
-/** Fetch active NHC tropical storms (CORS-graceful). */
+/** Fetch active NHC tropical storms through the current public proxy. */
 async function fetchNHCStorms() {
   const stormDiv = document.getElementById('st-storms');
   if (!stormDiv) return;
 
-  let storms = [];
   try {
     const proxy = 'https://api.allorigins.win/raw?url=' +
       encodeURIComponent('https://www.nhc.noaa.gov/CurrentStorms.json');
-    const res = await fetch(proxy);
-    if (res.ok) {
-      const json = await res.json();
-      storms = json.activeStorms || [];
-    }
-  } catch {
-    // CORS or network failure — show empty state gracefully
+    const res = await fetch(proxy, { signal: AbortSignal.timeout(12000) });
+    if (!res.ok) throw new Error('NHC proxy HTTP ' + res.status);
+    const json = await res.json();
+    if (!Array.isArray(json.activeStorms)) throw new Error('Unexpected NHC response shape');
+    renderStormPanel(json.activeStorms, 'available');
+  } catch (err) {
+    console.warn('NHC storm feed unavailable:', err);
+    renderStormPanel([], 'unavailable');
   }
-
-  renderStormPanel(storms);
 }
 
-/** Render storm selector chips and model toggles into #st-storms / #st-models. */
-function renderStormPanel(storms = []) {
+/** Render NHC cyclone selectors and model toggles without injecting provider text as HTML. */
+function renderStormPanel(storms = [], feedState = 'available') {
   const stormDiv  = document.getElementById('st-storms');
   const modelDiv  = document.getElementById('st-models');
 
-  // Storm chips
+  // Storm chips: distinguish a real empty collection from a failed feed.
   if (stormDiv) {
-    if (!storms.length) {
-      stormDiv.innerHTML = '<div style="font-size:11px;color:var(--text3)">No active tropical storms at this time.</div>';
+    if (!Array.isArray(storms) || storms.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.fontSize = '11px';
+      empty.style.color = 'var(--text3)';
+      empty.textContent = feedState === 'unavailable'
+        ? 'NHC storm feed unavailable — no current storm status can be inferred.'
+        : 'No active tropical storms reported by the NHC source.';
+      stormDiv.replaceChildren(empty);
     } else {
-      stormDiv.innerHTML = storms.map(s => `
-        <button class="storm-chip" data-lat="${s.lat || ''}" data-lon="${s.lon || ''}"
-          title="Center on ${s.name || 'storm'}">
-          🌀 ${s.name || 'Unnamed'} <span style="font-size:9px;color:var(--text3)">${s.classification || ''}</span>
-        </button>`).join('');
-      stormDiv.querySelectorAll('.storm-chip').forEach(btn => {
+      const chips = document.createDocumentFragment();
+      storms.forEach(storm => {
+        const lat = Number(storm?.lat);
+        const lon = Number(storm?.lon);
+        const name = String(storm?.name || 'Unnamed');
+        const classification = String(storm?.classification || '');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'storm-chip';
+        btn.title = 'Center on ' + name;
+        btn.dataset.lat = Number.isFinite(lat) ? String(lat) : '';
+        btn.dataset.lon = Number.isFinite(lon) ? String(lon) : '';
+
+        const label = document.createElement('span');
+        label.textContent = '🌀 ' + name;
+        const kind = document.createElement('span');
+        kind.style.fontSize = '9px';
+        kind.style.color = 'var(--text3)';
+        kind.textContent = classification;
+        btn.append(label, kind);
+
         btn.addEventListener('click', () => {
-          const lat = parseFloat(btn.dataset.lat);
-          const lon = parseFloat(btn.dataset.lon);
-          if (!isNaN(lat) && !isNaN(lon)) {
-            map.setView([lat, lon], 6);
-            selectTrackPoint(lat, lon);
+          const selectedLat = Number(btn.dataset.lat);
+          const selectedLon = Number(btn.dataset.lon);
+          if (
+            Number.isFinite(selectedLat) && Number.isFinite(selectedLon) &&
+            selectedLat >= -90 && selectedLat <= 90 &&
+            selectedLon >= -180 && selectedLon <= 180
+          ) {
+            map.setView([selectedLat, selectedLon], 6);
+            selectTrackPoint(selectedLat, selectedLon);
             stormDiv.querySelectorAll('.storm-chip').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
           }
         });
+        chips.appendChild(btn);
       });
+      stormDiv.replaceChildren(chips);
     }
   }
 
@@ -2238,9 +2288,9 @@ if (map) {
     genFrames();
     startAnim();
 
-    // Background data fetches — fire and forget
+    // Background data fetches — default forecast point is KEZM.
     fetchAlerts();
-    fetchModel(31, -80);
+    fetchModel(32.2136, -83.1321);
     fetchNHCStorms();
 
     // Periodic refresh
