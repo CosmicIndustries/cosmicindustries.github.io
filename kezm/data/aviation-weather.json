@@ -3,7 +3,7 @@
   "station": "KEZM",
   "provider": "Aviation Weather Center Data API",
   "poll_provider": "Aviation Weather Center Data API",
-  "poll_status": "OK",
+  "poll_status": "DEGRADED",
   "updated_at": "2026-12-29T13:50:32+00:00",
   "metar": [
     {
@@ -35,5 +35,6 @@
     "metar_endpoint": "https://aviationweather.gov/api/site/metar?ids=KEZM&format=json",
     "taf_endpoint": "https://aviationweather.gov/api/site/taf?ids=KEZM&format=json"
   },
-  "limitations": "Initial NOAA public observation seed. Automated AWC polling replaces this snapshot when newer source products are received."
+  "limitations": "Initial NOAA public observation seed. Automated AWC polling replaces this snapshot when newer source products are received.",
+  "last_error": "metar API returned HTTP 502"
 }
