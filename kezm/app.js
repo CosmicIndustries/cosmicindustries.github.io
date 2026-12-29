@@ -89,13 +89,36 @@
       const data = await response.json();
       renderMetar(data.metar, data);
       renderTaf(data.taf);
-      const ok = data.poll_status === "OK";
-      $("feed-health").textContent = ok ? "Feed healthy" : (data.poll_status === "DEGRADED" ? "Feed degraded" : "Initial snapshot");
-      $("feed-note").textContent = ok
-        ? "Server-side Aviation Weather Center refresh runs every 15 minutes. Product times above are shown in Eastern Time; source products remain authoritative."
-        : data.poll_status === "DEGRADED"
-          ? "The last automated source request reported a problem. Previously stored data is retained and may be stale; verify directly with NOAA/AWC."
-          : "Automated server-side refresh is scheduled every 15 minutes. The displayed NOAA seed observation is dated; verify directly until the first automated refresh completes.";
+      const pollOk = data.poll_status === "OK";
+      const record = list(data.metar)[0];
+      const obsTime = first(record, ["obsTime", "reportTime", "observationTime", "issueTime"]);
+      const timeValue = obsTime ? new Date(toDateValue(obsTime)).getTime() : NaN;
+      const ageMinutes = Number.isFinite(timeValue) ? Math.max(0, Math.round((Date.now() - timeValue) / 60000)) : Infinity;
+      const productCurrent = ageMinutes <= 90;
+      const productAging = ageMinutes > 90 && ageMinutes <= 150;
+      if (data.poll_status === "DEGRADED") {
+        $("feed-health").textContent = "Feed degraded";
+      } else if (!pollOk) {
+        $("feed-health").textContent = "Initial snapshot";
+      } else if (productCurrent) {
+        $("feed-health").textContent = "Feed + product current";
+      } else if (productAging) {
+        $("feed-health").textContent = "Poll OK · product aging";
+      } else if (Number.isFinite(ageMinutes)) {
+        $("feed-health").textContent = "Poll OK · check product";
+      } else {
+        $("feed-health").textContent = "Poll OK · no report";
+      }
+
+      $("feed-note").textContent = data.poll_status === "DEGRADED"
+        ? "The last automated AWC request reported a problem. Previously stored products are retained and may be stale; verify current observations and forecasts directly with NOAA/AWC."
+        : !pollOk
+          ? "Automated AWC refresh has not yet completed successfully. The displayed seed/last-known observation may be stale; verify directly with NOAA/AWC."
+          : !Number.isFinite(ageMinutes)
+            ? "The AWC request succeeded but returned no KEZM METAR. A missing report is not evidence of benign conditions; check nearby stations and AWC directly."
+            : !productCurrent
+              ? "The AWC request succeeded, but the latest KEZM METAR is " + ageMinutes + " minutes old. Poll success does not establish product freshness; verify the latest observation directly with NOAA/AWC. Product issue/observation time controls."
+              : "AWC request succeeded and the latest KEZM METAR is " + ageMinutes + " minutes old. Product issue/observation times, not page refresh time, control freshness; current products remain authoritative.";
     } catch (error) {
       $("feed-health").textContent = "Feed unavailable";
       $("feed-note").textContent = "The weather snapshot could not be loaded (" + error.message + "). Use the NOAA/Aviation Weather Center links directly.";
