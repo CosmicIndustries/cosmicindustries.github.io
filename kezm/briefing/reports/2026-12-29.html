@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25214b">
+  <meta name="description" content="Public-source student-pilot airport briefing for KEZM, Eastman, Georgia, issued 29 December 2026.">
+  <title>KEZM Daily Pilot Briefing — 29 Dec 2026</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .report-hero{background:linear-gradient(135deg,#25214b,#42337e);color:#fff;border-radius:18px;padding:28px;margin:10px 0 26px}
+    .report-hero .eyebrow{color:#d8d1f2}.report-hero h1{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0;letter-spacing:-.035em}.report-hero p{color:#eeebfa;font-size:13px;max-width:850px;margin:10px 0 0}
+    .report-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.report-meta span{font-size:10px;padding:5px 8px;border:1px solid rgba(255,255,255,.3);border-radius:20px}
+    .report-section{margin:0 0 34px;scroll-margin-top:20px}.report-section h2{font-size:22px;margin:0 0 10px;letter-spacing:-.025em}.report-section h3{font-size:15px;margin:18px 0 8px}
+    .report-section p,.report-section li{font-size:12px;color:var(--muted)}
+    .report-section ul,.report-section ol{padding-left:20px}.report-section li{margin:4px 0}
+    .report-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:12px}
+    .report-table th,.report-table td{padding:10px 11px;border-bottom:1px solid #edf0f5;text-align:left;vertical-align:top}
+    .report-table th{background:#f0eff6;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+    .report-table tr:last-child td{border-bottom:0}
+    .report-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:12px 0;box-shadow:0 4px 14px rgba(28,31,60,.035)}
+    .report-card h3{margin:0 0 8px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#fff2d9;color:#83540b}
+    .pill.danger{background:#fde8e8;color:#a42c2c}.pill.good{background:#e6f5ef;color:#176b4d}.pill.neutral{background:#eef0f5;color:#5d6474}
+    .raw{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fa;color:#27314c;border:1px solid #eaecf2;border-radius:9px;padding:12px 13px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:9px 0}
+    .note{border-left:4px solid #9a6411;background:#fff6e6;padding:12px 14px;border-radius:8px;margin:12px 0}
+    .note strong{display:block;font-size:12px;color:#79510f}.note p{margin:4px 0 0;color:#68583f}
+    .method{border-left:4px solid var(--teal);background:#eaf5f3;padding:12px 14px;border-radius:8px;margin:12px 0}
+    .method strong{display:block;color:#145f5c;font-size:12px}.method p{margin:4px 0 0;color:#42615f}
+    .source-list a{color:var(--violet-2);font-weight:700}
+    .small{font-size:10px!important;color:var(--muted)}
+    .report-nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+    .report-nav a{background:#f0eff6;color:var(--violet);font-size:10px;font-weight:750;padding:8px 10px;border-radius:8px;text-decoration:none}
+    @media(max-width:760px){.report-hero{padding:21px}.report-table{font-size:11px}.report-table th,.report-table td{padding:8px 7px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="KEZM dashboard home">
+        <span class="wordmark-mark">K</span>
+        <span><strong>KEZM</strong><small>Public Student-Pilot Briefing</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Report navigation">
+        <a href="../">Briefing desk</a>
+        <a href="../../#live">Live weather</a>
+        <a href="#notams">NOTAMs</a>
+        <a href="#weather">Weather</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="report-hero">
+      <p class="eyebrow">PUBLIC-SOURCE DAILY BRIEFING · HEART OF GEORGIA REGIONAL AIRPORT</p>
+      <h1>KEZM Student-Pilot Airport Briefing</h1>
+      <p>Tuesday, 29 December 2026 · Eastman, Georgia. This report separates current station observations, regional forecasts, published airport information and secondary NOTAM displays. It does not replace an official preflight briefing.</p>
+      <div class="report-meta">
+        <span>Issued 11:18 EST / 16:18Z</span>
+        <span>Weather observations through 16:15Z</span>
+        <span>Public sources only</span>
+        <span>FEFP applied</span>
+      </div>
+      <div class="report-nav">
+        <a href="../">Briefing desk ↗</a>
+        <a href="../../#live">Dashboard weather ↗</a>
+        <a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">FAA NOTAM Search ↗</a>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h2>1. Executive summary</h2>
+      <div class="report-card">
+        <p><span class="pill danger">NEW</span> <strong>Fourth obstruction-lighting outage:</strong> secondary current airport listing adds NOTAM 12/971, ASR 1019987, 16.5 NM southwest of EZM. Four separate obstruction outages are now listed.</p>
+        <p><span class="pill">OPEN</span> Tower service remains closed for maintenance under 12/672 through 1 January 2027 at 2300Z.</p>
+        <p><span class="pill">OPEN</span> RWY 02 RAI lighting remains unserviceable under 11/447. This is a component-level notice, not proof the entire MALSR is out.</p>
+        <p><span class="pill neutral">EXPIRED</span> Jet A self-service NOTAM 12/701 expired 28 December at 2359Z. Expiration does not prove equipment restoration; confirm with the fuel operator.</p>
+        <p><strong>Weather:</strong> KEZM's 1615Z observation is 10 SM with SCT018 and 270° at 9G16 kt. K48A reports BKN020 at the same time while KMQW reports SCT019 at 1555Z. Local ceiling conditions vary over a relatively short distance.</p>
+      </div>
+      <p class="small">The airport is listed operational in the retrieved airport directory. No runway/taxiway closure was identified in the secondary NOTAM listing, but the FAA interactive result could not be completely extracted for this run.</p>
+    </section>
+
+    <section id="airport" class="report-section">
+      <h2>2. Airport identity and operating information</h2>
+      <table class="report-table">
+        <tbody>
+          <tr><th>Airport</th><td>Heart of Georgia Regional Airport · KEZM / EZM</td></tr>
+          <tr><th>Location</th><td>3 NM east of Eastman, Dodge County, Georgia</td></tr>
+          <tr><th>Coordinates</th><td>32°12′59″N, 83°07′43.2″W</td></tr>
+          <tr><th>Field elevation</th><td>303.4 ft MSL</td></tr>
+          <tr><th>Owner</th><td>Heart of Georgia Regional Airport Authority; public-use airport</td></tr>
+          <tr><th>Manager</th><td>Jeff Fordham · airport office 478-220-5091</td></tr>
+          <tr><th>Sectional</th><td>Atlanta</td></tr>
+          <tr><th>ARTCC / FSS</th><td>Jacksonville Center / Macon FSS</td></tr>
+          <tr><th>Attendance</th><td>Mon–Sat 0800–1800 local; Sunday 1300–1700 local (directory listing)</td></tr>
+          <tr><th>Pattern</th><td>Left traffic for RWY 02 and RWY 20; pattern altitude listed as 1,303 ft MSL (approximately 1,000 ft AGL)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Runway 02/20</h3>
+      <table class="report-table">
+        <thead><tr><th>Feature</th><th>Published value</th></tr></thead>
+        <tbody>
+          <tr><td>Dimensions</td><td>6,506 × 100 ft</td></tr>
+          <tr><td>Surface</td><td>Grooved asphalt</td></tr>
+          <tr><td>True headings</td><td>015° / 195°</td></tr>
+          <tr><td>Magnetic headings</td><td>019° / 199° (directory value)</td></tr>
+          <tr><td>Threshold elevations</td><td>RWY 02: 295.1 ft MSL · RWY 20: 298.0 ft MSL</td></tr>
+          <tr><td>Published weight-bearing</td><td>75,000 lb single-wheel · 120,000 lb double-wheel. These are pavement loading figures, not aircraft authorization.</td></tr>
+          <tr><td>Markings</td><td>Precision markings listed in good condition by the directory; no new physical inspection was retrieved.</td></tr>
+          <tr><td>Declared distances</td><td>Not independently verified. Do not substitute runway length for TORA/TODA/ASDA/LDA.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Communications</h3>
+      <table class="report-table">
+        <thead><tr><th>Facility</th><th>Frequency</th></tr></thead>
+        <tbody>
+          <tr><td>AWOS-3 / ATIS listing</td><td>119.425 MHz</td></tr>
+          <tr><td>CTAF / Tower</td><td>124.55 MHz</td></tr>
+          <tr><td>Ground</td><td>121.175 MHz</td></tr>
+          <tr><td>UNICOM</td><td>122.95 MHz</td></tr>
+          <tr><td>Jacksonville Center</td><td>127.575 / 269.025 MHz</td></tr>
+          <tr><td>Clearance delivery when tower closed</td><td>904-845-1592 (published telephone coordination number; not a radio frequency)</td></tr>
+        </tbody>
+      </table>
+      <p>The tower-closure NOTAM controls over normal published tower hours. A tower closure does not itself establish a change in the airport's airspace classification; use the current sectional and applicable ATC instructions.</p>
+
+      <h3>Published services and remarks</h3>
+      <ul>
+        <li>100LL is listed, with 24-hour credit-card self-service.</li>
+        <li>Jet A+ is listed in the airport directory. Confirm actual current availability with the operator; the prior Jet A self-service NOTAM has expired but that is not proof of restoration.</li>
+        <li>Bottled oxygen: none listed. Bulk oxygen: none listed.</li>
+        <li>Tie-down parking, major airframe service, major powerplant service, pilot instruction and aircraft rental are listed.</li>
+        <li>Directory remarks include flight training in the area and deer/other wildlife in the airport vicinity.</li>
+        <li>Lighted wind indicator and segmented circle are listed; rotating beacon is white/green, dusk to 2400 per directory.</li>
+      </ul>
+      <p class="small">The Chart Supplement entry is the controlling published airport source. Current direct PDF retrieval failed; these structured directory details are cross-checks, not a replacement for checking the current FAA entry.</p>
+    </section>
+
+    <section id="charts" class="report-section">
+      <h2>3. Chart Supplement and terminal procedures</h2>
+      <div class="report-card">
+        <p><strong>Current Chart Supplement Southeast:</strong> effective 24 December 2026 at 0901Z through 18 February 2027 at 0901Z.</p>
+        <p><strong>Direct FAA PDF:</strong> <a href="https://aeronav.faa.gov/upload_313-d/supplements/CS_SE_20261224.pdf" target="_blank" rel="noopener noreferrer">CS_SE_20261224.pdf</a>.</p>
+        <p><strong>KEZM printed entry page:</strong> NOT VERIFIED in this retrieval. <strong>Airport diagram page:</strong> NOT VERIFIED. The official FAA directory lists the current PDF, but the file endpoint returned an access error when opened. Do not reuse page numbers from the superseded 29 October edition.</p>
+        <p><strong>Next edition:</strong> 18 February 2027. It is not current today; no comparison is made until it becomes effective.</p>
+      </div>
+      <p>The FAA digital Terminal Procedures Publication page identifies the current d-TPP package as 24 December 2026–21 January 2027. The current KEZM procedure inventory in the retrieved directory includes:</p>
+      <ul>
+        <li>ILS or LOC RWY 02.</li>
+        <li>RNAV (GPS) RWY 02.</li>
+        <li>RNAV (GPS) RWY 20.</li>
+        <li>Airport diagram, special alternate minimums and special takeoff minimums/departure procedures.</li>
+      </ul>
+      <p>FDC NOTAM 6/5219 remains present in the retrieved airport notice listing and refers to ILS/LOC RWY 02 Amendment 2A, RNAV (GPS) RWY 02 Amendment 2A, and RNAV (GPS) RWY 20 Amendment 2A. It lists a Category B circling MDA 860 ft / HAA 557 ft. Verify the complete text against the current plate and all amendments; do not use this summary as approach authorization or as a substitute for the current chart.</p>
+      <p class="small">Official FAA d-TPP cycle and product links are in the source list below. The exact KEZM plate page numbers and the current diagram image were not downloaded and checked.</p>
+    </section>
+
+    <section id="lighting" class="report-section">
+      <h2>4. Airport lighting</h2>
+      <table class="report-table">
+        <thead><tr><th>System</th><th>KEZM directory listing</th><th>Operational meaning</th></tr></thead>
+        <tbody>
+          <tr><td>HIRL</td><td>RWY 02/20</td><td>High-intensity runway edge lights define the runway edges.</td></tr>
+          <tr><td>MALSR</td><td>RWY 02</td><td>Approach-lighting and alignment cues for the instrument-to-visual transition.</td></tr>
+          <tr><td>REIL</td><td>RWY 20</td><td>Flashing threshold-identification lights.</td></tr>
+          <tr><td>PAPI</td><td>Both runway ends; 4-light, 3° glidepath listed</td><td>Visual glidepath indication; interpret the red/white combination using the AIM.</td></tr>
+          <tr><td>Taxiway edge / centerline lights</td><td>Specific installation not independently confirmed</td><td>Where installed, edge lights are generally blue and centerline lights green; do not assume a system is installed at KEZM without the current diagram/inspection.</td></tr>
+          <tr><td>Hold-position signs/markings/lighting</td><td>Current detailed inventory not retrieved</td><td>Use the published airport diagram and markings; stop at hold-short markings and obtain required clearance.</td></tr>
+        </tbody>
+      </table>
+      <div class="report-card">
+        <h3>RWY 02 MALSR — component distinction</h3>
+        <p>The FAA describes MALSR as a combination of green threshold lights, steady-burning white light bars and sequenced flashing lights. The steady-burning approach-light field extends approximately 1,400 ft outward from the threshold; the sequenced flashing lights extend farther outward, with the complete system reaching approximately 2,400 ft.</p>
+        <p>NOTAM 11/447 specifies RWY 02 RAI lights unserviceable. That is a component-specific notice. It does not by itself prove that every steady-burning MALSR light and every other system component is unavailable.</p>
+        <p class="small">References: <a href="https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/lsg/malsr" target="_blank" rel="noopener noreferrer">FAA MALSR technical description</a> and <a href="https://www.faa.gov/air_traffic/publications/aim_html/" target="_blank" rel="noopener noreferrer">FAA AIM Chapter 2</a>.</p>
+      </div>
+    </section>
+
+    <section id="notams" class="report-section">
+      <h2>5. Current airport NOTAMs</h2>
+      <div class="note">
+        <strong>Retrieval limitation</strong>
+        <p>The FAA NOTAM Search page was reachable, but its dynamic results were not extractable in this run. The following records come from a current secondary airport listing that displays FAA-formatted NOTAMs. Treat it as a useful current index, not a substitute for the final FAA query. Re-run the FAA search for EZM/MCN and the route/geographic radius before flight.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill danger">NEW</span> NOTAM 12/971 — ASR 1019987 obstruction-lighting outage</h3>
+        <pre class="raw">!MCN 12/971 EZM OBST TOWER LGT (ASR 1019987)
+315921.50N0831844.00W (16.5NM SW EZM)
+474FT (249FT AGL) U/S
+2612291407-2703291407</pre>
+        <p><strong>Effective:</strong> 29 Dec 2026 1407Z · <strong>Expires:</strong> 29 Mar 2027 1407Z.</p>
+        <p><strong>Location:</strong> 16.5 NM southwest. Structure elevation 474 ft MSL; height 249 ft AGL. Tower obstruction lighting unserviceable.</p>
+        <p><strong>Impact/action:</strong> Include in route and night/low-visibility obstruction review. Responsible party is the obstruction owner/operator, not presumed to be the airport. Owner identity and any contact/repair status were not established in this public retrieval.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill">OPEN</span> NOTAM 12/841 — ASR 1244519</h3>
+        <pre class="raw">!MCN 12/841 EZM OBST TOWER LGT (ASR 1244519)
+321416.60N0831257.70W (4.6NM WNW EZM)
+599.1FT (264.1FT AGL) U/S
+2612250534-2703252359</pre>
+        <p>Effective 25 Dec 2026 0534Z · expires 25 Mar 2027 2359Z. 4.6 NM WNW; 599.1 ft MSL / 264.1 ft AGL. Unserviceable obstruction lighting.</p>
+        <p>Student action: review location and height against route/altitude, especially for night operations. Responsible authority: obstruction owner/operator. Closure evidence: owner confirmation plus operational lighting restoration verification.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill">OPEN</span> NOTAM 12/837 — ASR 1241806</h3>
+        <pre class="raw">!MCN 12/837 EZM OBST TOWER LGT (ASR 1241806)
+320937.20N0831206.40W (5.1NM SW EZM)
+733.9FT (349.1FT AGL) U/S
+2612242313-2701071300</pre>
+        <p>Effective 24 Dec 2026 2313Z · expires 7 Jan 2027 1300Z. 5.1 NM SW; 733.9 ft MSL / 349.1 ft AGL. Unserviceable obstruction lighting.</p>
+        <p>Responsible authority: obstruction owner/operator. Closure requires restoration evidence, not merely expiry or disappearance from a third-party display.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill">OPEN</span> NOTAM 12/767 — ASR 1248164</h3>
+        <pre class="raw">!MCN 12/767 EZM OBST TOWER LGT (ASR 1248164)
+320004.20N0831032.10W (13.1NM S EZM)
+492FT (257FT AGL) U/S
+2612231633-2701061633</pre>
+        <p>Effective 23 Dec 2026 1633Z · expires 6 Jan 2027 1633Z. 13.1 NM south; 492 ft MSL / 257 ft AGL. Unserviceable obstruction lighting.</p>
+        <p>Responsible authority: obstruction owner/operator. Closure evidence: confirmed restoration and appropriate operational verification.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill">OPEN</span> NOTAM 12/672 — tower service closed for maintenance</h3>
+        <pre class="raw">!MCN 12/672 EZM SVC TWR CLSD MNT CTAF 124.55
+2612211200-2701012300</pre>
+        <p>Effective 21 Dec 2026 1200Z · expires 1 Jan 2027 2300Z. Tower service closed for maintenance; CTAF 124.55 is published.</p>
+        <p>Student action: verify applicable airspace and clearance requirements; use CTAF procedures while the tower is closed; monitor traffic and make appropriate position/intention calls. A tower closure does not automatically change the airport's airspace classification.</p>
+        <p>Responsible authority: tower operating authority. Closure evidence: operational return-to-service confirmation and updated official information.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill danger">OPEN</span> NOTAM 11/447 — RWY 02 RAI lighting</h3>
+        <pre class="raw">!MCN 11/447 EZM RWY 02 RAI LGT U/S
+2611181555-2701142359EST</pre>
+        <p>Effective 18 Nov 2026 1555Z · published end 14 Jan 2027 2359 EST (15 Jan 2027 0459Z). Runway 02 runway alignment indicator lights unserviceable.</p>
+        <p>Student action: recognize that an approach-light component is unavailable and review the current approach plate/NOTAM notes. Do not equate this RAI notice with a complete MALSR outage.</p>
+        <p>Responsible authority: airport lighting maintenance operator/airport authority to be confirmed. Closure evidence: maintenance record, operational test, and updated NOTAM status.</p>
+      </div>
+
+      <div class="report-card">
+        <h3><span class="pill">ACTIVE FDC</span> FDC 6/5219 — instrument procedure notice</h3>
+        <p>The retrieved airport notice listing identifies ILS or LOC RWY 02 Amendment 2A, RNAV (GPS) RWY 02 Amendment 2A and RNAV (GPS) RWY 20 Amendment 2A, with Category B circling MDA 860 ft / HAA 557 ft. Effective 13 Jul 2026 1505Z; encoded expiration 13 Jul 2028 1505 EST.</p>
+        <p>Check the full FDC text and actual current December 24 d-TPP plates before using any minimums. This summary is not a substitute for the plate.</p>
+      </div>
+
+      <h3>Other NOTAM categories checked in the retrieved listing</h3>
+      <table class="report-table">
+        <thead><tr><th>Category</th><th>Finding / limitation</th></tr></thead>
+        <tbody>
+          <tr><td>Runway / taxiway closures</td><td>No closure record appeared in the retrieved secondary airport listing; FAA live query still required.</td></tr>
+          <tr><td>PAPI / REIL outages</td><td>No separate outage appeared in the retrieved listing; FAA live query still required.</td></tr>
+          <tr><td>NAVAID / communications outages</td><td>No separate NAVAID outage appeared. Tower closure is listed above.</td></tr>
+          <tr><td>Construction / cranes</td><td>No relevant record appeared in the retrieved listing; not independently cleared.</td></tr>
+          <tr><td>Wildlife</td><td>Airport directory publishes deer/other wildlife in vicinity; no current wildlife NOTAM was verified.</td></tr>
+          <tr><td>Aerobatic activity</td><td>Prior Dec 2–23 aerobatic notice is expired; no current replacement notice was verified.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Count in the retrieved listing: four obstruction-lighting notices, one tower-closure notice, one runway-lighting notice and one FDC procedure notice. This is a secondary-listing count, not a certified exhaustive FAA result.</p>
+    </section>
+
+    <section id="weather" class="report-section">
+      <h2>6. Weather briefing and spatial comparison</h2>
+      <p><strong>Observation retrieval time:</strong> approximately 16:18Z / 11:18 EST. The station reports below are timestamped independently; observation time is not the same as retrieval time.</p>
+
+      <div class="report-card">
+        <h3>KEZM — 16:15Z / 11:15 EST</h3>
+        <pre class="raw">METAR KEZM 291615Z AUTO 27009G16KT 10SM SCT018 06/01 A3008 RMK AO2</pre>
+        <p>Wind 270° at 9 kt gusting 16 kt; visibility 10 SM; scattered cloud at 1,800 ft AGL; temperature 6°C; dewpoint 1°C; altimeter 30.08 inHg. SCT is not a ceiling, so this observation does not report a ceiling at KEZM.</p>
+      </div>
+      <div class="report-card">
+        <h3>K48A — Cochran, approximately 13 NM NW — 16:15Z / 11:15 EST</h3>
+        <pre class="raw">METAR K48A 291615Z AUTO 29010KT 10SM BKN020 07/02 A3005 RMK AO2 T00720021</pre>
+        <p>Wind 290° at 10 kt; visibility 10 SM; broken layer at 2,000 ft AGL, therefore an MVFR ceiling; temperature 7°C; dewpoint 2°C; altimeter 30.05 inHg.</p>
+      </div>
+      <div class="report-card">
+        <h3>KMQW — Telfair-Wheeler, approximately 15 NM SE — 15:55Z / 10:55 EST</h3>
+        <pre class="raw">METAR KMQW 291555Z AUTO 28006KT 10SM SCT019 07/02 A3005 RMK AO2</pre>
+        <p>Wind 280° at 6 kt; visibility 10 SM; scattered layer at 1,900 ft AGL (no ceiling); temperature 7°C; dewpoint 2°C; altimeter 30.05 inHg. This report is 20 minutes older than the KEZM/K48A 16:15Z reports.</p>
+      </div>
+
+      <div class="method">
+        <strong>FEFP weather finding — spatial disagreement is material</strong>
+        <p>Three distinct station sensors show a nearby but non-uniform cloud field: KEZM and KMQW report SCT (no ceiling), while K48A reports BKN020 (2,000-ft ceiling). The sites are separate observations, but all three records were viewed through the Iowa Environmental Mesonet distribution service; do not count the IEM page and its METAR rows as separate publication origins. The NWS regional forecast had anticipated possible low-MVFR ceilings after 13Z. The K48A observation supports that possibility locally; KEZM itself still reported no ceiling at 16:15Z. Do not transfer K48A's ceiling directly to KEZM.</p>
+      </div>
+
+      <h3>Forecast products</h3>
+      <p><strong>NWS Peachtree City Area Forecast Discussion:</strong> product FXUS62 KFFC 291145, issued 0645 EST / 1145Z. It describes dry/seasonable conditions, NW winds with frequent gusts 20–30 mph regionally, and an approaching cloud deck that could produce low MVFR after 13Z, gradually lifting back toward VFR around 20Z. Confidence in MVFR ceilings was medium; confidence in other elements was high.</p>
+      <p><strong>KMCN TAF:</strong> issued 1144Z, valid 29 Dec 12Z–30 Dec 12Z; regional proxy about 38 NM NW, not a KEZM TAF.</p>
+      <pre class="raw">TAF KMCN 291144Z 2912/3012
+27005KT P6SM FEW250
+FM291400 28008KT P6SM FEW025 SCT250
+FM291700 29011G21KT P6SM FEW250
+FM292200 30009KT P6SM SKC</pre>
+      <p>TAF interpretation: VFR visibility throughout the stated forecast; NW winds increasing to 11 kt gusting 21 kt after 17Z. KMCN is a regional proxy only. The KEZM-specific TAF was not returned in the retrieved directory/API snapshot.</p>
+
+      <div class="note">
+        <strong>Public dashboard weather-feed freshness check</strong>
+        <p>The AWC snapshot on the public repository's main branch was last updated at 13:50Z and contained a 13:35Z KEZM METAR when checked at 16:18Z. The later 16:15Z KEZM/K48A station reports in this briefing are newer. The dashboard's "poll status OK" reflects a successful request, not necessarily a fresh observation. The dashboard now labels polling health separately from product age.</p>
+      </div>
+
+      <h3>Student-pilot implications</h3>
+      <ul>
+        <li>Use the current KEZM AWOS, not only the regional forecast or neighboring station.</li>
+        <li>Cloud bases differ across a 13–15 NM radius. Check both route and destination conditions, not only the home field.</li>
+        <li>NW wind is now observed at KEZM 270° 9G16 kt; compare the actual wind/runway component with the training aircraft's POH crosswind guidance and instructor limits.</li>
+        <li>Do not assume a ceiling from SCT reports. BKN020 at K48A is a ceiling; SCT018 at KEZM is not.</li>
+      </ul>
+
+      <h3>Products not independently verified in this run</h3>
+      <ul>
+        <li>Current PIREPs for the route/area.</li>
+        <li>Current G-AIRMETs, SIGMETs and Convective SIGMETs.</li>
+        <li>Winds/temperatures aloft, freezing levels, icing and turbulence layers.</li>
+        <li>Full current AWC graphical forecast layers and KEZM-specific TAF availability.</li>
+      </ul>
+      <p>“Not retrieved” is not equivalent to “none.” Check AWC immediately before flight.</p>
+    </section>
+
+    <section id="airspace" class="report-section">
+      <h2>7. Airspace, TFR/SUA, nearby airports and navigation</h2>
+      <p>The tower service-closure NOTAM is active. Verify the current sectional airspace classification and required clearances; a tower closure does not itself change the airspace class.</p>
+      <p>FAA TFR and SUA systems are the controlling sources. A complete current FAA geographic query was not extractable for this run; no blanket “zero TFRs” or “no SUA” assertion is made.</p>
+      <table class="report-table">
+        <thead><tr><th>Nearby field</th><th>Approximate position from KEZM</th><th>Use today</th></tr></thead>
+        <tbody>
+          <tr><td>K48A Cochran</td><td>13 NM NW</td><td>Nearby METAR comparison; BKN020 at 16:15Z.</td></tr>
+          <tr><td>KMQW Telfair-Wheeler</td><td>15 NM SE</td><td>Nearby METAR comparison; SCT019 at 15:55Z.</td></tr>
+          <tr><td>KDBN W.H. 'Bud' Barron</td><td>Approximately 22 NM N</td><td>Nearby alternate planning reference; current operations not checked.</td></tr>
+          <tr><td>KAZE Hazlehurst</td><td>Approximately 32 NM SE</td><td>Nearby airport reference; current operations not checked.</td></tr>
+        </tbody>
+      </table>
+      <p>Directory-listed navigation facilities include Vienna VORTAC 116.50, Dublin VORTAC 113.10 and Eastman NDB 366 kHz. Current NAVAID serviceability was not independently confirmed; check NOTAMs and current charts before relying on them.</p>
+    </section>
+
+    <section id="support" class="report-section">
+      <h2>8. Aircraft operational support</h2>
+      <table class="report-table">
+        <thead><tr><th>Service</th><th>Public airport listing</th><th>Qualification</th></tr></thead>
+        <tbody>
+          <tr><td>100LL</td><td>Listed; 24-hour credit-card self-service</td><td>Confirm actual availability and equipment status with the operator.</td></tr>
+          <tr><td>Jet A / Jet A+</td><td>Listed</td><td>Former 12/701 self-service outage expired 28 Dec 2359Z; expiration alone does not confirm restoration or stock.</td></tr>
+          <tr><td>Bottled oxygen</td><td>None listed</td><td>Ground servicing only; says nothing about installed aircraft equipment.</td></tr>
+          <tr><td>Bulk oxygen</td><td>None listed</td><td>Ground servicing only; says nothing about installed aircraft equipment.</td></tr>
+        </tbody>
+      </table>
+      <p>Oxygen equipment is aircraft-specific. Consult the individual aircraft's POH/AFM and equipment/maintenance records. No assumption is made about any Seneca variant, oxygen pump, installed system or school fleet configuration.</p>
+      <p><strong>14 CFR 91.211:</strong> Above 12,500 through 14,000 ft MSL, required flight crew must use oxygen for portions exceeding 30 minutes; above 14,000 ft MSL, required flight crew must use oxygen throughout; above 15,000 ft MSL, oxygen must be provided to each occupant.</p>
+      <p>Regulation: <a href="https://www.ecfr.gov/current/title-14/section-91.211" target="_blank" rel="noopener noreferrer">14 CFR 91.211 — Supplemental oxygen</a>.</p>
+    </section>
+
+    <section id="safety" class="report-section">
+      <h2>9. Public deficiency and ground-safety register</h2>
+      <p>This register contains public-source conditions and information gaps only. It is not an internal maintenance log, inspection record or executive action tracker.</p>
+      <table class="report-table">
+        <thead><tr><th>Item / identifier</th><th>Status</th><th>Impact / public follow-up</th><th>Responsible party / closure evidence</th></tr></thead>
+        <tbody>
+          <tr><td>ASR 1019987 · NOTAM 12/971 · first seen 29 Dec</td><td><span class="pill danger">OPEN</span></td><td>Obstruction lighting U/S, 16.5 NM SW; 474 ft MSL / 249 ft AGL.</td><td>Obstruction owner/operator. Confirm identity, restoration and operational test; do not presume Airport Authority ownership.</td></tr>
+          <tr><td>ASR 1244519 · NOTAM 12/841 · first seen 25 Dec</td><td><span class="pill danger">OPEN</span></td><td>4.6 NM WNW; 599.1 ft MSL / 264.1 ft AGL; lighting U/S.</td><td>Obstruction owner/operator. Restoration evidence and current FAA status.</td></tr>
+          <tr><td>ASR 1241806 · NOTAM 12/837 · first seen 24 Dec</td><td><span class="pill danger">OPEN</span></td><td>5.1 NM SW; 733.9 ft MSL / 349.1 ft AGL; lighting U/S.</td><td>Obstruction owner/operator. Restoration evidence and current FAA status.</td></tr>
+          <tr><td>ASR 1248164 · NOTAM 12/767 · first seen 23 Dec</td><td><span class="pill danger">OPEN</span></td><td>13.1 NM S; 492 ft MSL / 257 ft AGL; lighting U/S.</td><td>Obstruction owner/operator. Restoration evidence and current FAA status.</td></tr>
+          <tr><td>RWY 02 RAI · NOTAM 11/447 · first seen 18 Nov</td><td><span class="pill danger">OPEN</span></td><td>Runway alignment indicator component U/S; not automatically a full MALSR outage.</td><td>Airport lighting maintenance authority to be confirmed. Maintenance record, operational test, updated NOTAM.</td></tr>
+          <tr><td>Tower maintenance · NOTAM 12/672 · first seen 21 Dec</td><td><span class="pill">OPEN</span></td><td>Tower services closed; CTAF 124.55 published through 1 Jan 2300Z.</td><td>Tower operating authority. Return-to-service confirmation and updated facility status.</td></tr>
+          <tr><td>Jet A self-service · NOTAM 12/701 · first seen 22 Dec</td><td><span class="pill neutral">EXPIRED — RESTORATION UNCONFIRMED</span></td><td>Published expiry 28 Dec 2359Z. Do not equate expiry with repair or current fuel availability.</td><td>Fuel operator. Confirm service and stock; current public contact outcome unavailable.</td></tr>
+          <tr><td>Wildlife</td><td><span class="pill">PUBLISHED HAZARD</span></td><td>Directory remark reports deer/other wildlife in vicinity; no current wildlife NOTAM verified.</td><td>Airport Authority for airport wildlife management. Evidence: current inspection/patrol and mitigation records.</td></tr>
+          <tr><td>Runway/taxiway markings, pavement and signage</td><td><span class="pill neutral">UNVERIFIED TODAY</span></td><td>Directory describes runway markings/surface condition; no current physical inspection obtained.</td><td>Airport Authority / maintenance contractor. Inspection records, work orders and on-site verification.</td></tr>
+          <tr><td>Taxiway lighting / hold-short cues</td><td><span class="pill neutral">UNVERIFIED</span></td><td>Exact taxiway edge/centerline/hold-position lighting inventory not extracted.</td><td>Airport Authority / maintenance contractor. Current diagram, lighting inventory and operational test.</td></tr>
+          <tr><td>Ramp/pedestrian separation</td><td><span class="pill neutral">UNVERIFIED</span></td><td>No authoritative current public pedestrian-route or ramp-separation survey retrieved.</td><td>Airport Authority and school as appropriate. Current plans and documented inspection.</td></tr>
+          <tr><td>Construction / cranes / aerobatic activity</td><td><span class="pill neutral">NOT RETRIEVED</span></td><td>No current item identified in the retrieved secondary listing; this is not proof of absence.</td><td>FAA NOTAM Search, airport operator and activity operator. Current notices and field confirmation.</td></tr>
+          <tr><td>Emergency access / airport emergency plan</td><td><span class="pill neutral">UNVERIFIED</span></td><td>Public plan availability, responder routes and airport/school coordination not established.</td><td>Airport Authority and local emergency services. Current plan and documented coordination.</td></tr>
+          <tr><td>Occupied school buildings / hangars / movement areas</td><td><span class="pill neutral">UNVERIFIED — NO RISK FINDING</span></td><td>Authoritative building coordinates/property boundary survey and current exposure assessment not retrieved.</td><td>Airport Authority and school. Spatial assessment using current diagram, property/building locations and FAA airport-design guidance.</td></tr>
+        </tbody>
+      </table>
+      <p>Personal role for this public register: monitor public records, document published conditions, request status through appropriate public channels and follow up. No contact, repair request, repair, inspection or private commitment is claimed as completed in this report.</p>
+      <p>Applicable FAA design guidance: <a href="https://www.faa.gov/airports/resources/advisory_circulars/index.cfm/go/document.current/documentNumber/150_5300-13B" target="_blank" rel="noopener noreferrer">AC 150/5300-13B, Airport Design, Change 1 (active)</a>. This guidance is a design reference; it is not an assessment of a particular existing building.</p>
+    </section>
+
+    <section id="changes" class="report-section">
+      <h2>10. Change comparison with 28 December briefing</h2>
+      <table class="report-table">
+        <thead><tr><th>Item</th><th>Classification</th><th>29 December disposition</th></tr></thead>
+        <tbody>
+          <tr><td>ASR 1019987 / 12/971</td><td><span class="pill danger">NEW</span></td><td>New fourth obstruction-lighting outage, 16.5 NM SW.</td></tr>
+          <tr><td>ASR 1244519 / 12/841</td><td><span class="pill">CARRIED FORWARD</span></td><td>Still listed U/S.</td></tr>
+          <tr><td>ASR 1241806 / 12/837</td><td><span class="pill">CARRIED FORWARD</span></td><td>Still listed U/S.</td></tr>
+          <tr><td>ASR 1248164 / 12/767</td><td><span class="pill">CARRIED FORWARD</span></td><td>Still listed U/S.</td></tr>
+          <tr><td>RWY 02 RAI / 11/447</td><td><span class="pill">CARRIED FORWARD</span></td><td>Still listed U/S.</td></tr>
+          <tr><td>Tower / 12/672</td><td><span class="pill">CARRIED FORWARD</span></td><td>Still closed for maintenance.</td></tr>
+          <tr><td>Jet A self-service / 12/701</td><td><span class="pill neutral">EXPIRED</span></td><td>Expired 28 Dec 2359Z; restoration still unconfirmed.</td></tr>
+          <tr><td>Weather</td><td><span class="pill">CHANGED</span></td><td>Current local observations show KEZM SCT018, K48A BKN020, KMQW SCT019, with gusty NW flow.</td></tr>
+          <tr><td>Chart cycle</td><td><span class="pill">CARRIED FORWARD</span></td><td>24 Dec 2026 Southeast supplement / d-TPP cycle remains current.</td></tr>
+        </tbody>
+      </table>
+      <p>No airport physical repair has been independently confirmed. NOTAM expiration/cancellation is not itself proof of restoration.</p>
+    </section>
+
+    <section id="sources" class="report-section">
+      <h2>11. Sources and verification timestamps</h2>
+      <ul class="source-list">
+        <li>Current FAA NOTAM Search: <a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">FAA NOTAM Search</a>. Dynamic result extraction was incomplete in this run; secondary current listing: <a href="https://www.iflightplanner.com/Airports/KEZM" target="_blank" rel="noopener noreferrer">iFlightPlanner KEZM (data effective 24 Dec 2026)</a>.</li>
+        <li>Current FAA Chart Supplement index: <a href="https://aeronav.faa.gov/upload_313-d/supplements/" target="_blank" rel="noopener noreferrer">FAA supplement directory</a>; <a href="https://aeronav.faa.gov/upload_313-d/supplements/CS_SE_20261224.pdf" target="_blank" rel="noopener noreferrer">CS_SE_20261224.pdf</a>. PDF endpoint inaccessible to the retrieval tool; page references remain unverified.</li>
+        <li>FAA Terminal Procedures: <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/" target="_blank" rel="noopener noreferrer">DTPP and airport diagrams</a>; current d-TPP package effective 24 Dec 2026–21 Jan 2027.</li>
+        <li>KEZM observation history: <a href="https://iem.weather.im/sites/obhistory.php?network=GA_ASOS&amp;station=EZM" target="_blank" rel="noopener noreferrer">IEM KEZM</a>, 16:15Z.</li>
+        <li>K48A observation history: <a href="https://iem.weather.im/sites/obhistory.php?network=GA_ASOS&amp;station=48A" target="_blank" rel="noopener noreferrer">IEM Cochran</a>, 16:15Z.</li>
+        <li>KMQW observation history: <a href="https://iem.weather.im/sites/obhistory.php?network=GA_ASOS&amp;station=MQW" target="_blank" rel="noopener noreferrer">IEM Telfair-Wheeler</a>, 15:55Z.</li>
+        <li>NWS Peachtree City Area Forecast Discussion: <a href="https://www.ready.noaa.gov/ready2-bin/state.pl?product=discuss&amp;state=ga" target="_blank" rel="noopener noreferrer">FXUS62 KFFC 291145</a>, issued 11:45Z.</li>
+        <li>KMCN regional TAF and KEZM airport data/plate inventory: <a href="https://www.airnav.com/airport/KEZM" target="_blank" rel="noopener noreferrer">AirNav KEZM</a> and <a href="https://www.iflightplanner.com/Airports/KEZM" target="_blank" rel="noopener noreferrer">iFlightPlanner KEZM</a>.</li>
+        <li>FAA MALSR description: <a href="https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/lsg/malsr" target="_blank" rel="noopener noreferrer">FAA MALSR technical page</a>; lighting guidance: <a href="https://www.faa.gov/air_traffic/publications/aim_html/chap2_section_1.html" target="_blank" rel="noopener noreferrer">FAA AIM, Chapter 2 Section 1</a>.</li>
+        <li>TFR: <a href="https://tfr.faa.gov/" target="_blank" rel="noopener noreferrer">FAA TFR search</a>. SUA: <a href="https://sua.faa.gov/" target="_blank" rel="noopener noreferrer">FAA SUA</a>. A complete geographic result was not independently obtained in this run.</li>
+        <li>Oxygen regulation: <a href="https://www.ecfr.gov/current/title-14/section-91.211" target="_blank" rel="noopener noreferrer">14 CFR 91.211</a>.</li>
+      </ul>
+      <div class="note">
+        <strong>Operational disclaimer</strong>
+        <p>This public-source briefing supplements, but does not replace, official preflight action under 14 CFR 91.103, current FAA publications, Flight Service, aircraft procedures, instructor guidance or ATC. All NOTAMs, TFRs, weather products and aircraft limits must be refreshed immediately before flight. A missing result, expired NOTAM or secondary-listing omission is not proof that a physical hazard is absent or corrected.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><a href="../">KEZM Public Student-Pilot Briefing Desk</a></span>
+    <span>29 December 2026 · Public sources only</span>
+    <span>FEFP · no manufactured consensus</span>
+  </footer>
+</body>
+</html>
