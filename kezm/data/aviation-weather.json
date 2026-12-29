@@ -4,36 +4,29 @@
   "provider": "Aviation Weather Center Data API",
   "poll_provider": "Aviation Weather Center Data API",
   "poll_status": "OK",
-  "updated_at": "2026-12-29T05:28:02+00:00",
+  "updated_at": "2026-12-29T13:50:32+00:00",
   "metar": [
     {
       "icaoId": "KEZM",
-      "receiptTime": "2026-12-29T05:10:07.736Z",
-      "obsTime": 1798521300,
-      "reportTime": "2026-12-29T05:15:00.000Z",
-      "temp": 0,
-      "dewp": 0,
-      "wdir": 0,
-      "wspd": 0,
-      "visib": 0.75,
-      "altim": 1017.7,
+      "receiptTime": "2026-12-29T13:30:06.033Z",
+      "obsTime": 1798551300,
+      "reportTime": "2026-12-29T13:35:00.000Z",
+      "temp": 1,
+      "dewp": 1,
+      "wdir": 270,
+      "wspd": 4,
+      "visib": "10+",
+      "altim": 1018,
       "qcField": 6,
-      "wxString": "BR",
-      "vertVis": 5,
       "metarType": "METAR",
-      "rawOb": "METAR KEZM 290515Z AUTO 00000KT 3/4SM BR VV005 00/00 A3005 RMK AO2 VIS 1/4V2",
+      "rawOb": "METAR KEZM 291335Z AUTO 27004KT 10SM CLR 01/01 A3006 RMK AO2",
       "lat": 32.2136,
       "lon": -83.1321,
       "elev": 86,
       "name": "Eastman/Heart Of Georgia Arpt, GA, US",
-      "cover": "OVX",
-      "clouds": [
-        {
-          "cover": "OVX",
-          "base": 500
-        }
-      ],
-      "fltCat": "LIFR"
+      "cover": "CLR",
+      "clouds": [],
+      "fltCat": "VFR"
     }
   ],
   "taf": [],
