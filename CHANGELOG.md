@@ -11,3 +11,9 @@ _Started 2026-12-16 under the Mandatory Change Documentation Protocol. Entries b
 ## 2026-12-06
 - `7623ab1`: natural-products sync publishes the NP Atlas corpus as `npatlas.json.gz` on the `npatlas-corpus` release instead of committing a 345 MB file; only `materia/chemistry/README.md` is committed (`c302f24`).
 - `9adf40c`: personal details taken off `mga-roadmap.html`.
+
+
+## 2026-12-29
+- Added public student-pilot briefing desk and FEFP source methodology under `kezm/briefing/`.
+- Linked the briefing desk from the public KEZM dashboard; retained existing AWC weather snapshot workflow and direct FAA NOTAM references.
+- Added a dated public briefing template and documented the public/private publication boundary. No private records or NOTAM mirror added.
