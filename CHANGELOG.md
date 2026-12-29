@@ -17,3 +17,9 @@ _Started 2026-12-16 under the Mandatory Change Documentation Protocol. Entries b
 - Added public student-pilot briefing desk and FEFP source methodology under `kezm/briefing/`.
 - Linked the briefing desk from the public KEZM dashboard; retained existing AWC weather snapshot workflow and direct FAA NOTAM references.
 - Added a dated public briefing template and documented the public/private publication boundary. No private records or NOTAM mirror added.
+
+
+## 2026-12-29
+- Published the dated public KEZM student-pilot briefing at `kezm/briefing/reports/2026-12-29.html`.
+- Added the new 29 Dec obstruction NOTAM 12/971 to the public report based on the current secondary airport listing; FAA interactive search result remained inaccessible.
+- Added three-station weather comparison (KEZM, K48A, KMQW), the NWS AFD forecast comparison, current cycle references and explicit source-access limitations.
