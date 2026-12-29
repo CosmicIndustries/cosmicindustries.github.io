@@ -132,7 +132,11 @@ For each material claim, record:
 - Status: VERIFIED / CORROBORATED / DISPUTED / UNVERIFIED / NOT RETRIEVED / EXPIRED—RESTORATION UNCONFIRMED:
 - Evidence that would falsify the conclusion:
 
-Three independent evidence points are an initial target, not an automatic vote. Expand recursively when disagreement, uncertainty or source dependence warrants it. The AI weather arbiter is a model-derived hypothesis, not an independent observation or aviation authority.
+Three independent evidence points are an initial target, not an automatic vote. Expand recursively when disagreement, uncertainty or source dependence warrants it.
+
+Authority is claim-specific. One current FAA NOTAM establishes what FAA has published; do not require three copies to corroborate that publication fact. Independent sources are used to test underlying physical conditions, investigate discrepancies and verify restoration. A majority does not override the controlling operational source.
+
+The AI weather arbiter is a model-derived hypothesis, not an independent observation or aviation authority. An existing visualization does not qualify merely because it displays multiple layers or model curves; a candidate arbiter needs traceable model/provider/version, initialization time, valid time, geographic coverage, resolution, forecast horizon, uncertainty and known input dependencies.
 
 ## 14. Official sources
 List direct FAA, AWC/NWS, TFR/SUA and airport-publication links with retrieval timestamps.
