@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25214b">
+  <meta name="description" content="Public-source student-pilot airport briefing desk for Heart of Georgia Regional Airport (KEZM), Eastman, Georgia.">
+  <title>KEZM Student-Pilot Briefing Desk</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .briefing-hero{background:linear-gradient(135deg,#25214b,#42337e);color:#fff;border-radius:18px;padding:30px;margin:10px 0 28px}
+    .briefing-hero .eyebrow{color:#d8d1f2}
+    .briefing-hero h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0;letter-spacing:-.035em}
+    .briefing-hero p{max-width:820px;color:#eeebfa;margin:12px 0 0}
+    .briefing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .briefing-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 14px rgba(28,31,60,.035)}
+    .briefing-panel h3{margin:0 0 9px;font-size:16px}
+    .briefing-panel p,.briefing-panel li{font-size:12px;color:var(--muted)}
+    .briefing-panel ul{padding-left:18px;margin:8px 0}
+    .briefing-panel a{color:var(--violet-2);font-weight:700}
+    .source-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:12px}
+    .source-table th,.source-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #edf0f5}
+    .source-table th{background:#f0eff6;color:var(--ink);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+    .source-table tr:last-child td{border-bottom:0}
+    .method-callout{border-left:4px solid var(--teal);background:#eaf5f3;border-radius:8px;padding:15px 17px;margin:16px 0}
+    .method-callout strong{display:block;color:#145f5c;font-size:13px}
+    .method-callout p{margin:5px 0 0;color:#42615f;font-size:12px}
+    .status-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .status-item{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px}
+    .status-item strong{display:block;margin-bottom:3px}
+    .small-note{font-size:11px;color:var(--muted)}
+    .page-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .page-links a{display:inline-block;padding:9px 12px;border-radius:9px;background:#f0eff6;color:var(--violet);font-size:11px;font-weight:750;text-decoration:none}
+    @media(max-width:760px){.briefing-grid,.status-list{grid-template-columns:1fr}.briefing-hero{padding:22px}.source-table{font-size:11px}.source-table th,.source-table td{padding:9px 8px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../" aria-label="KEZM dashboard home">
+        <span class="wordmark-mark">K</span>
+        <span><strong>KEZM</strong><small>Student-Pilot Briefing</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Briefing navigation">
+        <a href="../#live">Live conditions</a>
+        <a href="../#operations">FAA references</a>
+        <a href="#hierarchy">Source hierarchy</a>
+        <a href="#method">FEFP</a>
+        <a href="#boundary">Public boundary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="briefing-hero">
+      <p class="eyebrow">PUBLIC AVIATION INFORMATION · KEZM / EZM</p>
+      <h1>Student-pilot briefing desk</h1>
+      <p>A public-source companion for daily flight planning at Heart of Georgia Regional Airport. It organizes the evidence standard, briefing structure and authoritative source links. The live dashboard remains the reader for the automatically refreshed AWC weather snapshot; operational FAA products remain at their controlling FAA services.</p>
+      <div class="page-links">
+        <a href="../#live">Open live KEZM weather ↗</a>
+        <a href="../data/aviation-weather.json">View AWC snapshot JSON ↗</a>
+        <a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">FAA NOTAM Search ↗</a>
+        <a href="BRIEFING_TEMPLATE.md">Dated briefing template ↗</a>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 · CURRENT PUBLIC DATA</p><h2>Live dashboard integration</h2></div>
+        <p>This page complements the existing KEZM dashboard. It does not create a second operational data pipeline.</p>
+      </div>
+      <div class="briefing-grid">
+        <article class="briefing-panel">
+          <h3>Weather snapshot</h3>
+          <p>The existing <code>kezm/data/aviation-weather.json</code> file is refreshed server-side from the Aviation Weather Center API by the scheduled GitHub Actions workflow. The workflow runs every 15 minutes.</p>
+          <p>Check <code>poll_status</code>, <code>updated_at</code>, and each product's observation or issue time. A recent page refresh or Git commit does not make an old METAR current. A missing KEZM TAF is not evidence of benign weather.</p>
+        </article>
+        <article class="briefing-panel">
+          <h3>NOTAMs and procedures</h3>
+          <p>The public dashboard links directly to FAA NOTAM Search, the current Chart Supplement and terminal procedures. FAA NOTAMs are not independently mirrored on this page.</p>
+          <p>For each briefing, search the airport identifier and relevant geography, include FDC amendments, and preserve exact effective/expiration times in UTC.</p>
+        </article>
+      </div>
+      <p class="small-note">The existing repository automates the weather snapshot only. It does not automatically generate, validate, or publish a complete daily flight briefing.</p>
+    </section>
+
+    <section id="hierarchy" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 · SOURCE HIERARCHY</p><h2>Authority depends on the claim</h2></div>
+        <p>Use the primary authority for each evidence domain. Supplementary sources corroborate; they do not silently supersede controlling operational publications.</p>
+      </div>
+      <table class="source-table">
+        <thead><tr><th>Evidence domain</th><th>Primary authority</th><th>Establishes</th><th>Useful corroboration</th></tr></thead>
+        <tbody>
+          <tr><td>Temporary operational restrictions</td><td><a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer">FAA NOTAM Search</a></td><td>Published NOTAM text, affected facility/area, effective and expiration times.</td><td>Airport/operator confirmation, responsible-owner evidence, operational test.</td></tr>
+          <tr><td>Published airport characteristics</td><td><a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/" target="_blank" rel="noopener noreferrer">Effective FAA Chart Supplement</a> and <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/" target="_blank" rel="noopener noreferrer">FAA aeronautical products</a></td><td>Airport entry, communications, services, lighting remarks, diagram and effective period.</td><td>FAA eNASR; airport-authority publications and records.</td></tr>
+          <tr><td>Instrument procedures</td><td><a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/" target="_blank" rel="noopener noreferrer">Current FAA Terminal Procedures</a> plus applicable FDC NOTAMs</td><td>Procedure geometry, minima, notes, amendments and airport diagram.</td><td>FAA procedure notices and current publication index.</td></tr>
+          <tr><td>Observed and forecast weather</td><td><a href="https://aviationweather.gov/" target="_blank" rel="noopener noreferrer">Aviation Weather Center</a> and <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NWS</a></td><td>METAR/SPECI, TAF, PIREPs, AIRMET/G-AIRMET, SIGMET, convective products and forecast discussions.</td><td>Nearby stations, independent model families and verified local observations.</td></tr>
+          <tr><td>TFR and special-use airspace</td><td><a href="https://tfr.faa.gov/" target="_blank" rel="noopener noreferrer">FAA TFR</a> and <a href="https://sua.faa.gov/" target="_blank" rel="noopener noreferrer">FAA SUA</a></td><td>Published temporary restrictions and special-use airspace status.</td><td>Current sectional/chart products and controlling-facility information.</td></tr>
+          <tr><td>Physical airport condition and services</td><td>Airport Authority / responsible operator</td><td>Local inspection, maintenance, service and facility status within that party's responsibility.</td><td>Inspection records, work orders, operational tests and updated FAA publications/NOTAMs.</td></tr>
+          <tr><td>Third-party obstructions</td><td>Registered obstruction owner/operator for its equipment; FAA records for aeronautical notice status</td><td>Ownership, maintenance and restoration of the specific obstruction-lighting system.</td><td>Independent operational verification and current FAA notice status.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="method" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 · FEFP</p><h2>Fractal Evidence Falsifiability Protocol</h2></div>
+        <p>Evidence depth should respond to disagreement, source dependence and uncertainty—not a fixed number of websites.</p>
+      </div>
+      <div class="method-callout">
+        <strong>Three independent evidence points are an initial corroboration target, not a vote.</strong>
+        <p>Count independent source origins, methods and observation paths. Three websites repeating one FAA notice are one underlying source, not three independent confirmations.</p>
+      </div>
+      <div class="briefing-grid">
+        <article class="briefing-panel">
+          <h3>Recursive verification</h3>
+          <ul>
+            <li>Bound the claim: variable, location, time and definition.</li>
+            <li>Collect independent observations or records with provenance.</li>
+            <li>Compare timestamps, methods, resolution, uncertainty and shared upstream inputs.</li>
+            <li>When disagreement is material, decompose the claim into smaller variables and investigate again.</li>
+            <li>Stop when the discrepancy is explained or explicitly remains unresolved.</li>
+            <li>Record what evidence would falsify the conclusion.</li>
+          </ul>
+        </article>
+        <article class="briefing-panel">
+          <h3>Fourth arbiter: AI/ML weather model</h3>
+          <p>For weather claims, an independent AI/ML model or ensemble may provide a fourth, model-derived hypothesis and a labeled pseudo-consensus view.</p>
+          <ul>
+            <li>Record provider/model/version, initialization time, valid time, forecast horizon and resolution.</li>
+            <li>Document shared observations, assimilation inputs and model dependencies where known.</li>
+            <li>Use disagreement to trigger investigation—not to average away a safety signal.</li>
+            <li>Do not treat model agreement as an official observation or advisory.</li>
+          </ul>
+          <p><strong>Authority boundary:</strong> the model does not override METAR/SPECI, TAF, PIREPs, AIRMETs, SIGMETs, FAA NOTAMs, regulations, or pilot/instructor/ATC judgment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · CLAIM STATUS</p><h2>Evidence labels</h2></div>
+        <p>Keep uncertainty visible rather than compressing disagreement into a single confidence score.</p>
+      </div>
+      <div class="status-list">
+        <div class="status-item"><strong>VERIFIED</strong>Established by the current controlling source for that claim.</div>
+        <div class="status-item"><strong>CORROBORATED</strong>Supported by independent evidence origins within understood uncertainty.</div>
+        <div class="status-item"><strong>DISPUTED</strong>Material sources conflict and the disagreement is unresolved.</div>
+        <div class="status-item"><strong>UNVERIFIED</strong>Evidence is incomplete, inaccessible, stale or insufficient.</div>
+        <div class="status-item"><strong>EXPIRED — RESTORATION UNCONFIRMED</strong>A notice expired; physical restoration has not been independently established.</div>
+        <div class="status-item"><strong>NOT RETRIEVED</strong>The source/product was not obtained. This is not evidence that no notice or hazard exists.</div>
+      </div>
+    </section>
+
+    <section id="boundary" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">05 · PUBLIC / PRIVATE SEPARATION</p><h2>Publication boundary</h2></div>
+        <p>This page and the KEZM dashboard are the public information surface.</p>
+      </div>
+      <div class="briefing-grid">
+        <article class="briefing-panel">
+          <h3>Included publicly</h3>
+          <ul>
+            <li>Public FAA, NWS/AWC and airport publications.</li>
+            <li>Public NOTAM identifiers and aeronautical restrictions.</li>
+            <li>Publicly sourced airport characteristics and student-pilot explanations.</li>
+            <li>Source timestamps, uncertainty, methodology and public evidence links.</li>
+          </ul>
+        </article>
+        <article class="briefing-panel">
+          <h3>Excluded from this site</h3>
+          <ul>
+            <li>Private correspondence, internal observations or stakeholder discussions.</li>
+            <li>Non-public facility assessments or sensitive operational details.</li>
+            <li>Unverified contact outcomes, commitments or repair claims.</li>
+            <li>Internal executive action tracking.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="disclaimer">
+        <strong>Flight-safety limitation</strong>
+        <p>This public briefing desk is informational. It is not an official airport status page, NOTAM briefing, Flight Service briefing, clearance, dispatch release or substitute for current FAA publications, aircraft procedures, instructor guidance or ATC. A missing notice or expired NOTAM does not prove physical restoration. Pilots remain responsible for preflight action under 14 CFR 91.103.</p>
+      </div>
+    </section>
+
+    <section id="sources" class="section-block">
+      <div class="section-heading">
+        <div><p class="eyebrow">06 · DIRECT SOURCES</p><h2>Open the controlling source</h2></div>
+        <p>Use the source issue/observation time—not the page refresh time—to establish freshness.</p>
+      </div>
+      <div class="app-grid">
+        <a class="app-card" href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener noreferrer"><span class="app-icon violet">N</span><span class="app-copy"><strong>FAA NOTAM Search</strong><small>Current aerodrome, obstruction, service and airspace notices.</small><em>Open FAA ↗</em></span></a>
+        <a class="app-card" href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/" target="_blank" rel="noopener noreferrer"><span class="app-icon blue">A</span><span class="app-copy"><strong>FAA Chart Supplement</strong><small>Choose the edition effective at briefing time.</small><em>Open FAA ↗</em></span></a>
+        <a class="app-card" href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/" target="_blank" rel="noopener noreferrer"><span class="app-icon blue">P</span><span class="app-copy"><strong>Terminal Procedures</strong><small>Current procedures, airport diagrams and amendments.</small><em>Open FAA ↗</em></span></a>
+        <a class="app-card" href="https://aviationweather.gov/" target="_blank" rel="noopener noreferrer"><span class="app-icon teal">W</span><span class="app-copy"><strong>Aviation Weather Center</strong><small>METAR, TAF, PIREPs and aviation hazard products.</small><em>Open AWC ↗</em></span></a>
+        <a class="app-card" href="https://tfr.faa.gov/" target="_blank" rel="noopener noreferrer"><span class="app-icon violet">T</span><span class="app-copy"><strong>FAA TFR</strong><small>Geographic restrictions and active TFR details.</small><em>Open FAA ↗</em></span></a>
+        <a class="app-card" href="https://sua.faa.gov/" target="_blank" rel="noopener noreferrer"><span class="app-icon blue">S</span><span class="app-copy"><strong>FAA Special Use Airspace</strong><small>Published SUA status and activity.</small><em>Open FAA ↗</em></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><a href="../">KEZM Airport Operations & Safety</a></span>
+    <span>Public-source student-pilot briefing desk</span>
+    <span>FEFP · provenance-first · no manufactured consensus</span>
+  </footer>
+</body>
+</html>
