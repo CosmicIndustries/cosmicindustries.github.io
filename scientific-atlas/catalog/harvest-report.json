@@ -1,11 +1,16 @@
 {
-  "harvested_at": "2027-01-01T15:10:09Z",
-  "records_seen": 9100,
-  "records_written": 9100,
+  "harvested_at": "2027-01-02T13:56:33Z",
+  "records_seen": 6071,
+  "records_written": 6071,
   "duplicates_removed": 0,
-  "errors": [],
+  "errors": [
+    {
+      "source": "datacite-datasets",
+      "error": "TimeoutError('The read operation timed out')",
+      "time": "2027-01-02T13:55:06Z"
+    }
+  ],
   "sources": [
-    "datacite-datasets",
     "nasa-cmr-collections",
     "noaa-ncei-search",
     "usgs-sciencebase-data-releases"
